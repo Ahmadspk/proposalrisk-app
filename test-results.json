@@ -1,0 +1,24 @@
+{
+  "contract": "0x8d048cb122c45232501cB2DE4491308ca845e0c2",
+  "submit_tx": "0xa57ae7f0a6066323e7d5b4a94c2cea180aa85bb9f96632d353c1c6ef49c6ebc9",
+  "assess_tx": "0xe067cd34f76e820a013670b023ffef6f9be8e0b65296e9229a2b9c37511ca094",
+  "stats": {
+    "high": 1,
+    "low": 0,
+    "medium": 0,
+    "owner": "0xFe56096daaAb23660813f84FfDB70A1288Aa579A",
+    "total_proposals": 1
+  },
+  "proposal_1": {
+    "band": "HIGH",
+    "dimensions": "[{\"name\": \"treasury_exposure\", \"score\": 25, \"evidence\": \"The fetched content is an encyclopedia article about DAOs rather than a specific governance proposal, meaning treasury amounts and recipients are completely missing.\"}, {\"name\": \"centralization\", \"score\": 20, \"evidence\": \"Concentration of these tokens may defeat ambitions to distribute governance power. In a study... distribution of tokens was shown to be highly concentrated among a small number of addresses.\"}, {\"name\": \"execution_clarity\", \"score\": 25, \"evidence\": \"Not a governance proposal at all; it provides general encyclopedic information regarding decentralized autonomous organizations rather than concrete executable steps.\"}, {\"name\": \"reversibility\", \"score\": 20, \"evidence\": \"A DAO's code is difficult to alter once the system is up and running, including bug fixes that would be otherwise trivial in centralized code.\"}]",
+    "id": "proposal_1",
+    "risk_score": 90,
+    "status": "ASSESSED",
+    "submitter": "0x9e781480b9C3802E72F8a36d0E0eF9F9AeFe03Be",
+    "summary": "The fetched content is an encyclopedic overview of Decentralized Autonomous Organizations (DAOs) from Wikipedia rather than a concrete governance proposal. Because it is not a proposal, execution details and treasury amounts are absent, resulting in high risk scores for exposure and clarity.",
+    "supersedes": "",
+    "title": "Demo: DAO governance overview (risk-read test)",
+    "url": "https://en.wikipedia.org/wiki/Decentralized_autonomous_organization"
+  }
+}

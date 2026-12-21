@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProposalRisk — consensus risk scoring for governance proposals</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#0d1117;color:#e6edf3;line-height:1.5}header,main{max-width:900px;margin:0 auto;padding:1rem}main{display:grid;gap:1rem}.card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:1rem}.muted{color:#9da7b3}.mono{font-family:monospace;font-size:.82rem;word-break:break-all}input{width:100%;padding:.55rem;border-radius:8px;border:1px solid #30363d;background:#0d1117;color:#e6edf3;box-sizing:border-box}label{display:block;margin:.7rem 0 .25rem;font-weight:600}button{margin-top:.9rem;padding:.6rem 1.2rem;border:0;border-radius:8px;background:#7c5cff;color:#fff;font-weight:600;cursor:pointer}button:disabled{opacity:.5}.badge{display:inline-block;padding:.1rem .6rem;border-radius:999px;font-weight:700}.LOW{background:#2ea043;color:#fff}.MEDIUM{background:#d29922;color:#111}.HIGH{background:#f85149;color:#fff}.PENDING{background:#30363d}#log{white-space:pre-wrap;font-family:monospace;font-size:.82rem}a{color:#a78bfa}.stats{display:flex;gap:1.5rem;flex-wrap:wrap}.stats b{font-size:1.4rem;display:block}</style></head>
+<body><header><h1>ProposalRisk</h1><p class="muted">Consensus risk scoring for DAO/governance proposals. Submit a proposal URL; GenLayer validators independently fetch it and score treasury exposure, centralization, execution clarity and reversibility (0–25 each, higher = riskier) with evidence. The contract sums the scores and derives the LOW / MEDIUM / HIGH band deterministically — voters get a checkable risk read before voting.</p>
+<p class="muted">Live on GenLayer Studio (chain 61999, test GEN only). Contract <a class="mono" href="https://explorer-studio.genlayer.com/address/0x8d048cb122c45232501cB2DE4491308ca845e0c2">0x8d048cb122c45232501cB2DE4491308ca845e0c2</a></p></header>
+<main>
+<section class="card"><p id="liveStatus">CONNECTING — reading contract state…</p><div class="stats" id="stats"></div><button id="refresh">Refresh from chain</button></section>
+<section class="card"><h2>Assess a proposal</h2><p class="muted">No wallet or real funds needed: a throwaway Studio account is generated in your browser and funded with test GEN from the Studio faucet. Never paste a real private key.</p>
+<label>Proposal title</label><input id="title" value="Demo proposal">
+<label>Proposal URL</label><input id="url" value="https://en.wikipedia.org/wiki/Decentralized_autonomous_organization">
+<button id="submit">1 · Submit proposal</button>
+<label>Proposal ID</label><input id="pid" placeholder="proposal_2">
+<button id="assess">2 · Assess with consensus</button><p id="log"></p></section>
+<section><h2>Proposals on-chain</h2><div id="list" style="display:grid;gap:1rem"></div></section>
+</main><script src="bundle.js"></script></body></html>
