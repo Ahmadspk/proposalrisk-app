@@ -17,6 +17,6 @@ html+=`<div class="card"><h3>${esc(p.id)} · ${esc(p.title)}</h3><span class="ba
 $("list").innerHTML=html||'<p class="muted">None yet.</p>';}catch(e){$("liveStatus").textContent="READ FAILED — "+(e?.message??e);}}
 $("refresh").onclick=refresh;
 function busy(btn,fn){return async()=>{btn.disabled=true;try{await fn();await refresh();}catch(e){log("Error: "+(e?.message??e));}finally{btn.disabled=false;}};}
-$("submit").onclick=busy($("submit"),async()=>{await write("submit_proposal",[$("title").value.trim(),$("url").value.trim(),""]);const ids=await read("list_proposal_ids",[]);$("pid").value=ids[ids.length-1];log("Submitted as "+$("pid").value);});
+$("submit").onclick=busy($("submit"),async()=>{const title=$("title").value.trim(),url=$("url").value.trim();const before=await read("list_proposal_ids",[]);await write("submit_proposal",[title,url,""]);let mine=null;for(let i=0;i<10&&!mine;i++){const ids=await read("list_proposal_ids",[]);for(const id of ids.filter(x=>!before.includes(x))){const rec=await read("get_proposal",[id]);if(rec.title===title&&rec.url===url&&rec.status==="PENDING"){mine=id;break;}}if(!mine)await new Promise(r=>setTimeout(r,2000));}if(!mine)throw new Error("Proposal submitted but its exact ID could not be verified; refresh and select it manually before assessing.");$("pid").value=mine;log("Submitted and verified as "+mine);await refresh();});
 $("assess").onclick=busy($("assess"),async()=>{await write("assess_proposal",[$("pid").value.trim()]);});
 refresh(); setInterval(refresh,60000);
